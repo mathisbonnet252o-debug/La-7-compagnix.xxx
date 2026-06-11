@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="mon premier code HTML">
+    <title>La 7ème compagnixxx</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1a252f;
+        }
+        h1 { color: #f4f4f4; }
+        h2 { margin-top: 100px; }
+        p { color: #f4f4f4; margin-top: 100px; }
+        footer {
+            padding: 10px;
+            color: white;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+        }
+        .container-videos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            padding-bottom: 80px;
+        }
+        iframe, video {
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- POPUP -->
+    <div id="agePopup">
+        <div class="popup-content">
+            <h2>Réservé au membre de la 7ème companix!</h2>
+            <p>Ce site est réservé au membres de la 7ème companix</p>
+            <button class="accept" onclick="acceptAge()">Je suis membre et je rentre</button>
+            <button class="refuse" onclick="refuseAge()">Je quitte le site</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>Viens te régaler sur notre petit site la 7ème compagnix.xxx !</h1>
+    </header>
+
+    <!-- PAGE ACCUEIL -->
+    <div id="page-accueil">
+        <main>
+            <h2>Bienvenue sur la.7ème.compagnixxx.com! Pour ton kiff c'est gratuit !</h2>
+
+            <button class="btn-videos" onclick="afficherPage('videos')">
+                🎬 Voir les vidéos
+            </button>
+
+            <form action="traitement.php" method="post">
+                <label>Surnom en -ix:</label><br>
+                <input type="text" name="Nom" required><br><br>
+
+                <label>Ton p'tit 06 :</label><br>
+                <input type="tel" name="numéro" required><br><br>
+
+                <label>Dis nous pk tu va kiffer ! :</label><br>
+                <textarea name="Message" required></textarea><br><br>
+
+                <input type="submit" value="Valider">
+            </form>
+        </main>
+    </div>
+
+    <!-- PAGE VIDÉOS (cachée au départ) -->
+    <div id="page-videos" style="display:none;">
+        <main>
+            <h2 style="color:#f4f4f4; text-align:center; margin-top:30px;">🎬 Les vidéos de la 7ème compagnixxx</h2>
+
+            <div class="container-videos">
+
+    
+    <video width="400" height="225" controls>
+        <source src="bunting-walk-on-2025.mp4" type="video/mp4">
+    </video>
+
+</div>
+
+            <div style="text-align:center; margin-top: 20px; padding-bottom: 80px;">
+                <button class="btn-videos" onclick="afficherPage('accueil')">
+                    ⬅️ Retour à l'accueil
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - La 7ème compagnixxx</p>
+    </footer>
+
+    <script>
+        function acceptAge() {
+            document.getElementById("agePopup").style.display = "none";
+        }
+
+        function refuseAge() {
+            window.location.href = "https://www.google.com";
+        }
+
+        function afficherPage(nom) {
+            document.getElementById("page-accueil").style.display = "none";
+            document.getElementById("page-videos").style.display = "none";
+            document.getElementById("page-" + nom).style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
